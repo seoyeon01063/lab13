@@ -46,9 +46,8 @@ public:
     void setID(int d){id = d; testID();}
     void setPrice(int p){price = p; testPrice();}
     void setTitle(const std::string& t){title = t;}
-    void print(std::ostream& os = std::cout) const
+    virtual void print(std::ostream& os = std::cout) const
     {
-        // output : 매개변수를 std::ostream로 기본값std::cout
         os << title << "(" ;
         os.width(4); os.fill('0');
         os << id << "): " << price << " won\n";
@@ -60,7 +59,7 @@ public:
     }
     const std::string& getTitle() const {return title;}
     int getID() const {return id;}
-    int getPrice() const {return price;}
+    virtual int getPrice() const {return price;}
     book& operator++()
     {
         this->price++;
@@ -89,6 +88,6 @@ public:
             this->testPrice();
             return *this;
         }
-
+        virtual ~book(){}
 };
 }
